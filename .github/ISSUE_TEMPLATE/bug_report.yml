@@ -1,0 +1,58 @@
+name: Bug report
+description: Report incorrect behavior in the app
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Flame rendering / shader
+        - Tilt and motion sensors
+        - Lighter skins
+        - Flame colors / customizer
+        - Sound effects
+        - Blow to extinguish (microphone)
+        - Camera background
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v1.0.0 or a commit SHA
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options:
+        - Android
+        - iOS
+        - Web
+        - macOS
+        - Other desktop
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include steps to reproduce, and screenshots, a screen recording, or `flutter run` output if you have them.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device and environment
+      placeholder: Device model, OS version, Flutter version (flutter --version)

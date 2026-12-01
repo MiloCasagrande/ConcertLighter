@@ -1,0 +1,53 @@
+# Worktrees and tools
+.worktrees/
+.superpowers/
+scratch/
+node_modules/
+
+# IDE and editor files
+.idea/
+*.iml
+.vscode/
+
+# Agent personal configurations
+.claude/
+.hermes/
+.agents/
+skills-lock.json
+
+# Dart & Flutter
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+coverage/
+
+# Android generated / local machine files
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+
+# iOS generated / local machine files
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/app.framework
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/ios/.symlinks/
+
+# Secrets and signing material
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pem
+*.mobileprovision
+**/android/key.properties
+**/android/app/google-services.json
+**/ios/Runner/GoogleService-Info.plist
+
+# OS files
+.DS_Store

@@ -1,0 +1,47 @@
+name: concert_lighter
+description: "A realistic concert lighter with physics-based flame and customizable skins."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+  flutter: '>=3.27.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.3
+  sensors_plus: ^7.1.1
+  provider: ^6.1.2
+  shared_preferences: ^2.3.0
+  camera: ^0.12.2
+  permission_handler: ^13.0.2
+  audioplayers: ^6.1.0
+  record: ^7.1.2
+  material_ui: ^1.11.1
+  cupertino_ui: ^1.1.7
+  wakelock_plus: ^1.8.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/images/lighter_classic.png
+    - assets/images/lighter_flip_top_body.png
+    - assets/images/lighter_flip_top_lid.png
+    - assets/images/lighter_wand.png
+    - assets/audio/classic_ignite.mp3
+    - assets/audio/flip_top_ignite.mp3
+    - assets/audio/flip_top_open.mp3
+    - assets/audio/flip_top_close.mp3
+    - assets/audio/piezo_click.mp3
+    - assets/audio/flame_extinguish.mp3
+  shaders:
+    - assets/shaders/flame.frag

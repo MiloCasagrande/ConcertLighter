@@ -1,0 +1,189 @@
+{
+  "@@locale": "en",
+  "appTitle": "ConcertLighter",
+  "@appTitle": {
+    "description": "Application title"
+  },
+  "tooltipToggleFlame": "Toggle Flame",
+  "@tooltipToggleFlame": {
+    "description": "Tooltip for the top-bar button that ignites or extinguishes the flame"
+  },
+  "tooltipToggleCamera": "Toggle Camera Background",
+  "@tooltipToggleCamera": {
+    "description": "Tooltip for the top-bar button that toggles the live camera background"
+  },
+  "tooltipToggleMic": "Toggle Microphone Blowout",
+  "@tooltipToggleMic": {
+    "description": "Tooltip for the top-bar button that toggles blow-to-extinguish microphone detection"
+  },
+  "tooltipToggleSound": "Toggle Sound Effects",
+  "@tooltipToggleSound": {
+    "description": "Tooltip for the top-bar button that mutes or unmutes sound effects"
+  },
+  "tooltipCustomizeLighter": "Customize Lighter",
+  "@tooltipCustomizeLighter": {
+    "description": "Tooltip for the top-bar button that opens the customizer bottom sheet"
+  },
+  "stageTipIgnited": "Tilt device or drag screen to sway flame",
+  "@stageTipIgnited": {
+    "description": "Bottom hint shown while the lighter flame is lit"
+  },
+  "stageTipExtinguished": "Tap spark wheel to ignite",
+  "@stageTipExtinguished": {
+    "description": "Bottom hint shown while the lighter flame is extinguished"
+  },
+  "micPermissionRequiredMessage": "Microphone permission is required for Blow to Extinguish.",
+  "@micPermissionRequiredMessage": {
+    "description": "Snackbar message shown when microphone permission is denied"
+  },
+  "actionSettings": "Settings",
+  "@actionSettings": {
+    "description": "Short action label to open device settings from a snackbar"
+  },
+  "cameraPermissionTitle": "Camera Access Required",
+  "@cameraPermissionTitle": {
+    "description": "Title of the modal dialog shown when camera permission is denied"
+  },
+  "cameraPermissionMessage": "Camera access is required to use the stage pass-through background. Please enable camera permissions in your device settings.",
+  "@cameraPermissionMessage": {
+    "description": "Body text of the modal dialog shown when camera permission is denied"
+  },
+  "actionCancel": "Cancel",
+  "@actionCancel": {
+    "description": "Generic cancel button label"
+  },
+  "actionDone": "Done",
+  "@actionDone": {
+    "description": "Generic confirm/done button label"
+  },
+  "actionOpenSettings": "Open Settings",
+  "@actionOpenSettings": {
+    "description": "Button label to open device app settings"
+  },
+  "customizerSectionView": "View",
+  "@customizerSectionView": {
+    "description": "Section heading for zoom/view controls in the customizer sheet"
+  },
+  "zoomFull": "Full",
+  "@zoomFull": {
+    "description": "Chip label for full lighter view"
+  },
+  "zoomCloseUp": "Close-Up",
+  "@zoomCloseUp": {
+    "description": "Chip label for close-up flame view"
+  },
+  "customizerSectionLighterType": "Lighter Type",
+  "@customizerSectionLighterType": {
+    "description": "Section heading for lighter skin selection in the customizer sheet"
+  },
+  "customizerSectionFuel": "Fuel",
+  "@customizerSectionFuel": {
+    "description": "Section heading for flame color / fuel profile selection in the customizer sheet"
+  },
+  "customizerSectionFlameIntensity": "Flame Intensity",
+  "@customizerSectionFlameIntensity": {
+    "description": "Section heading for the flame intensity slider in the customizer sheet"
+  },
+  "customizerSectionStage": "Stage",
+  "@customizerSectionStage": {
+    "description": "Section heading for stage environment toggles in the customizer sheet"
+  },
+  "customFuelLabel": "Custom",
+  "@customFuelLabel": {
+    "description": "Chip label for the user-selected custom flame color"
+  },
+  "tooltipEditCustomFlameColor": "Edit custom flame color",
+  "@tooltipEditCustomFlameColor": {
+    "description": "Tooltip and semantics label for the edit icon on the custom fuel chip"
+  },
+  "switchCameraBackgroundTitle": "Camera Background",
+  "@switchCameraBackgroundTitle": {
+    "description": "Title of the camera pass-through toggle in the customizer sheet"
+  },
+  "switchCameraBackgroundSubtitle": "Show live venue background behind lighter",
+  "@switchCameraBackgroundSubtitle": {
+    "description": "Subtitle of the camera pass-through toggle in the customizer sheet"
+  },
+  "switchSoundEffectsTitle": "Sound Effects",
+  "@switchSoundEffectsTitle": {
+    "description": "Title of the sound effects toggle in the customizer sheet"
+  },
+  "switchSoundEffectsSubtitle": "Realistic lighter flint strikes, clinks, and flame audio",
+  "@switchSoundEffectsSubtitle": {
+    "description": "Subtitle of the sound effects toggle in the customizer sheet"
+  },
+  "switchBlowToExtinguishTitle": "Blow to Extinguish",
+  "@switchBlowToExtinguishTitle": {
+    "description": "Title of the microphone breath blowout toggle in the customizer sheet"
+  },
+  "switchBlowToExtinguishSubtitle": "Puff air into the mic to extinguish flame. Real-time in-memory only.",
+  "@switchBlowToExtinguishSubtitle": {
+    "description": "Subtitle of the microphone breath blowout toggle in the customizer sheet"
+  },
+  "customFlameColorDialogTitle": "Custom Flame Color",
+  "@customFlameColorDialogTitle": {
+    "description": "Title of the custom flame color picker dialog"
+  },
+  "colorDialRecentLabel": "Recent",
+  "@colorDialRecentLabel": {
+    "description": "Label above recent color swatches in the color dial"
+  },
+  "colorDialRecentColorTooltip": "Recent color",
+  "@colorDialRecentColorTooltip": {
+    "description": "Tooltip for a recent color swatch in the color dial"
+  },
+  "colorDialRecentColorSemantic": "Recent color #{hexColor}",
+  "@colorDialRecentColorSemantic": {
+    "description": "Accessibility label for a recent color swatch",
+    "placeholders": {
+      "hexColor": {
+        "type": "String",
+        "example": "FFE040FB"
+      }
+    }
+  },
+  "skinNameClassic": "Classic",
+  "@skinNameClassic": {
+    "description": "Display name for the Classic lighter skin"
+  },
+  "skinNameFlipTop": "Flip-Top",
+  "@skinNameFlipTop": {
+    "description": "Display name for the Brushed Flip-Top lighter skin"
+  },
+  "skinNameUtilityWand": "Utility Wand",
+  "@skinNameUtilityWand": {
+    "description": "Display name for the Utility Wand lighter skin"
+  },
+  "fuelNameButane": "Butane",
+  "@fuelNameButane": {
+    "description": "Display name for the Butane flame profile"
+  },
+  "fuelNameNaphtha": "Naphtha",
+  "@fuelNameNaphtha": {
+    "description": "Display name for the Naphtha flame profile"
+  },
+  "fuelNameBoricAcid": "Boric Acid",
+  "@fuelNameBoricAcid": {
+    "description": "Display name for the Boric Acid (green) flame profile"
+  },
+  "fuelNameStrontium": "Strontium",
+  "@fuelNameStrontium": {
+    "description": "Display name for the Strontium (red) flame profile"
+  },
+  "fuelNameCopper": "Copper",
+  "@fuelNameCopper": {
+    "description": "Display name for the Copper (blue) flame profile"
+  },
+  "fuelNamePotassium": "Potassium",
+  "@fuelNamePotassium": {
+    "description": "Display name for the Potassium (purple) flame profile"
+  },
+  "fuelNameMagnesium": "Magnesium",
+  "@fuelNameMagnesium": {
+    "description": "Display name for the Magnesium (white) flame profile"
+  },
+  "fuelNameSodium": "Sodium",
+  "@fuelNameSodium": {
+    "description": "Display name for the Sodium (amber) flame profile"
+  }
+}

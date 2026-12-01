@@ -1,0 +1,14 @@
+analyzer:
+  exclude:
+    - build/**
+    - web/**
+    - android/**
+    - ios/**
+    - lib/l10n/app_localizations*.dart
+include: package:flutter_lints/flutter.yaml
+linter:
+  rules:
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    unawaited_futures: true
+    cancel_subscriptions: true
