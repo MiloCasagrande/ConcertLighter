@@ -14,14 +14,14 @@ dependencies:
     sdk: flutter
   intl: ^0.20.3
   sensors_plus: ^7.1.1
-  provider: ^6.1.2
+  provider: ^6.1.6
   shared_preferences: ^2.3.0
   camera: ^0.12.2
-  permission_handler: ^13.0.2
+  permission_handler: ^13.1.1
   audioplayers: ^6.1.0
   record: ^7.1.2
-  material_ui: ^1.11.1
-  cupertino_ui: ^1.1.7
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
   wakelock_plus: ^1.8.2
 
 dev_dependencies:
