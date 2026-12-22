@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Procedural GPU flame: a volumetric raymarched GLSL shader that reacts to device tilt and movement through accelerometer buoyancy and inertia physics.
-- Three lighter skins: Classic, Brushed Flip-Top with an animated lid, and Utility Wand.
+- Four skins: Classic, Flip-Top with an animated lid, Utility Wand, and Wax Candle.
 - Eight chemical flame color profiles, a custom HSV color dial, and recent color history.
 - Flame intensity slider and wind turbulence from sudden device movement.
 - Synthesized sound effects for each skin, with a mute toggle.

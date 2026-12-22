@@ -3,7 +3,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
-enum LighterBodyType { classic, flipTop, utility }
+enum LighterBodyType { classic, flipTop, utility, candle }
 
 class LighterSkin {
   final String id;
@@ -79,6 +79,20 @@ class LighterSkin {
       flameBaseWidth: 0.9,
       bodyAspectRatio: 0.38,
       defaultProfileId: 'flame_classic_orange',
+    ),
+    LighterSkin(
+      id: 'skin_candle',
+      name: 'Wax Candle',
+      description:
+          'Photorealistic classic ivory paraffin wax candle with melted pool',
+      bodyType: LighterBodyType.candle,
+      primaryColor: Color(0xFFD7B889),
+      secondaryColor: Color(0xFFF3EAD8),
+      wickAnchorRatio: Offset(0.5132, 0.0693),
+      imageAssetPath: 'assets/images/lighter_candle.png',
+      flameBaseWidth: 0.95,
+      bodyAspectRatio: 768.0 / 1376.0,
+      defaultProfileId: 'flame_naphtha',
     ),
   ];
 }

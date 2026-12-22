@@ -20,6 +20,7 @@ class FakeAudioService implements AudioService {
   int flipTopOpenCount = 0;
   int flipTopCloseCount = 0;
   int piezoClickCount = 0;
+  int candleIgniteCount = 0;
   int flameExtinguishCount = 0;
 
   @override
@@ -45,6 +46,8 @@ class FakeAudioService implements AudioService {
         return playFlipTopIgnite();
       case LighterBodyType.utility:
         return playPiezoClick();
+      case LighterBodyType.candle:
+        return playCandleIgnite();
       case LighterBodyType.classic:
         return playClassicIgnite();
     }
@@ -75,6 +78,14 @@ class FakeAudioService implements AudioService {
   }
 
   @override
+  Future<void> playCandleIgnite() async {
+    totalInvocations.add('candle_ignite');
+    if (isMuted) return;
+    candleIgniteCount++;
+    playedSounds.add('candle_ignite');
+  }
+
+  @override
   Future<void> playFlameExtinguish() async {
     totalInvocations.add('flame_extinguish');
     if (isMuted) return;
@@ -96,6 +107,7 @@ class FakeAudioService implements AudioService {
     flipTopOpenCount = 0;
     flipTopCloseCount = 0;
     piezoClickCount = 0;
+    candleIgniteCount = 0;
     flameExtinguishCount = 0;
   }
 }

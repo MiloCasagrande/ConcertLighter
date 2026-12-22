@@ -33,6 +33,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stageTipExtinguished => 'Tap spark wheel to ignite';
 
   @override
+  String get stageTipExtinguishedCandle => 'Tap candle to light';
+
+  @override
   String get micPermissionRequiredMessage =>
       'Microphone permission is required for Blow to Extinguish.';
 
@@ -125,6 +128,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skinNameUtilityWand => 'Utility Wand';
+
+  @override
+  String get skinNameCandle => 'Wax Candle';
 
   @override
   String get fuelNameButane => 'Butane';

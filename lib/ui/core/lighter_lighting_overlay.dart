@@ -93,7 +93,7 @@ class LighterLightingOverlayState extends State<LighterLightingOverlay>
     _sparks.clear();
     final (originX, originY) = switch (widget.skin.bodyType) {
       LighterBodyType.flipTop => (0.72, 0.30),
-      LighterBodyType.utility => (
+      LighterBodyType.utility || LighterBodyType.candle => (
           widget.skin.wickAnchorRatio.dx,
           widget.skin.wickAnchorRatio.dy,
         ),
@@ -152,11 +152,17 @@ class LighterLightingOverlayState extends State<LighterLightingOverlay>
         // alpha (alpha_out = dst_alpha), any transparent pixel in the background or around
         // the flame has alpha = 0 and is completely untouched.
         if (flickerFactor > 0.01) {
+          final isCandle = widget.skin.bodyType == LighterBodyType.candle;
           body = ShaderMask(
             blendMode: BlendMode.srcATop,
             shaderCallback: (Rect bounds) {
               final w = bounds.width;
               final h = bounds.height;
+              if (w <= 0 || h <= 0) {
+                return const LinearGradient(
+                  colors: [Colors.transparent, Colors.transparent],
+                ).createShader(bounds);
+              }
               final wickX =
                   w * widget.skin.wickAnchorRatio.dx + (widget.tilt.dx * 12.0);
               final wickY =
@@ -167,16 +173,27 @@ class LighterLightingOverlayState extends State<LighterLightingOverlay>
                   (wickX / w - 0.5) * 2.0,
                   (wickY / h - 0.5) * 2.0,
                 ),
-                radius: 0.85,
-                colors: [
-                  Colors.white.withValues(alpha: 0.35 * flickerFactor),
-                  effectiveProfile.mainBodyColor
-                      .withValues(alpha: 0.28 * flickerFactor),
-                  effectiveProfile.outerHaloColor
-                      .withValues(alpha: 0.10 * flickerFactor),
-                  Colors.transparent,
-                ],
-                stops: const [0.0, 0.25, 0.60, 1.0],
+                radius: isCandle ? 0.95 : 0.85,
+                colors: isCandle
+                    ? [
+                        Colors.white.withValues(alpha: 0.40 * flickerFactor),
+                        effectiveProfile.mainBodyColor
+                            .withValues(alpha: 0.36 * flickerFactor),
+                        effectiveProfile.outerHaloColor
+                            .withValues(alpha: 0.16 * flickerFactor),
+                        Colors.transparent,
+                      ]
+                    : [
+                        Colors.white.withValues(alpha: 0.35 * flickerFactor),
+                        effectiveProfile.mainBodyColor
+                            .withValues(alpha: 0.28 * flickerFactor),
+                        effectiveProfile.outerHaloColor
+                            .withValues(alpha: 0.10 * flickerFactor),
+                        Colors.transparent,
+                      ],
+                stops: isCandle
+                    ? const [0.0, 0.22, 0.58, 1.0]
+                    : const [0.0, 0.25, 0.60, 1.0],
               ).createShader(bounds);
             },
             child: body,

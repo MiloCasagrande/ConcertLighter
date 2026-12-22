@@ -403,6 +403,26 @@ void main() {
       vm.dispose();
     });
 
+    test('toggleIgnition triggers candle ignite for Wax Candle when unmuted', () {
+      final candle = skinRepo.findSkinByIdOrName('candle')!;
+      final vm = createViewModel(initialSkin: candle, isIgnited: false);
+
+      expect(vm.activeProfile.id, 'flame_naphtha');
+      vm.toggleIgnition();
+      expect(vm.isIgnited, isTrue);
+      expect(audioService.candleIgniteCount, 1);
+      expect(audioService.classicIgniteCount, 0);
+      expect(audioService.flipTopIgniteCount, 0);
+      expect(audioService.piezoClickCount, 0);
+      expect(audioService.flameExtinguishCount, 0);
+
+      // Turning off triggers flame extinguish
+      vm.toggleIgnition();
+      expect(vm.isIgnited, isFalse);
+      expect(audioService.flameExtinguishCount, 1);
+      vm.dispose();
+    });
+
     test('toggleLid invokes playFlipTopOpen and playFlipTopClose', () {
       final flipTop = skinRepo.findSkinByIdOrName('flip_top')!;
       final vm = createViewModel(initialSkin: flipTop, isIgnited: false);

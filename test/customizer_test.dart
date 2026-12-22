@@ -64,6 +64,12 @@ void main() {
     await tester.tap(find.text('Naphtha'));
     await tester.pumpAndSettle();
     expect(state.activeProfile.id, 'flame_naphtha');
+
+    // Tap on Wax Candle skin
+    await tester.ensureVisible(find.text('Wax Candle'));
+    await tester.tap(find.text('Wax Candle'));
+    await tester.pumpAndSettle();
+    expect(state.activeSkin.id, 'skin_candle');
   });
 
   testWidgets(

@@ -73,7 +73,8 @@ class _LighterBodyWidgetState extends State<LighterBodyWidget>
     if (widget.skin.bodyType == LighterBodyType.flipTop && !widget.isLidOpen) {
       widget.onOpenLid?.call();
     } else {
-      if (!widget.isIgnited) {
+      if (!widget.isIgnited &&
+          widget.skin.bodyType != LighterBodyType.candle) {
         _overlayKey.currentState?.triggerSparks();
       }
       widget.onFlickWheel?.call();

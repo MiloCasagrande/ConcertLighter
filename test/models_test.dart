@@ -39,11 +39,14 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('Models & State Tests', () {
-    test('defaultSkins contains photoreal Classic, Flip-Top, and Utility Wand skins', () {
+    test('defaultSkins contains photoreal Classic, Flip-Top, Utility Wand, and Wax Candle skins', () {
       final skins = const StaticLighterSkinRepository().getAllSkins();
-      expect(skins.length, 3);
+      expect(skins.length, 4);
       final ids = skins.map((s) => s.id).toList();
-      expect(ids, containsAll(['skin_classic', 'skin_flip_top', 'skin_wand']));
+      expect(
+        ids,
+        containsAll(['skin_classic', 'skin_flip_top', 'skin_wand', 'skin_candle']),
+      );
 
       final wand = skins.firstWhere((s) => s.id == 'skin_wand');
       expect(wand.name, 'Utility Wand');
@@ -52,6 +55,14 @@ void main() {
       expect(wand.flameBaseWidth, 0.9);
       expect(wand.bodyAspectRatio, 0.38);
       expect(wand.imageAssetPath, 'assets/images/lighter_wand.png');
+
+      final candle = skins.firstWhere((s) => s.id == 'skin_candle');
+      expect(candle.name, 'Wax Candle');
+      expect(candle.bodyType, LighterBodyType.candle);
+      expect(candle.flameBaseWidth, 0.95);
+      expect(candle.bodyAspectRatio, 768.0 / 1376.0);
+      expect(candle.defaultProfileId, 'flame_naphtha');
+      expect(candle.imageAssetPath, 'assets/images/lighter_candle.png');
     });
 
     test(

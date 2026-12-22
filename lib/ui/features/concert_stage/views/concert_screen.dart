@@ -322,7 +322,7 @@ class _ConcertScreenState extends State<ConcertScreen>
           baseBodyWidth = flipTopDimension;
           baseBodyHeight = flipTopDimension;
         } else {
-          // Classic / Utility Wand: tall and slender body
+          // Classic / Utility Wand / Wax Candle: tall and slender body
           final targetHeight = math.min(stageHeight * 0.56, 460.0);
           baseBodyHeight = targetHeight;
           baseBodyWidth = baseBodyHeight * skin.bodyAspectRatio;
@@ -630,7 +630,9 @@ class _ConcertScreenState extends State<ConcertScreen>
                         child: Text(
                           state.isIgnited
                               ? l10n.stageTipIgnited
-                              : l10n.stageTipExtinguished,
+                              : (state.skin.bodyType == LighterBodyType.candle
+                                  ? l10n.stageTipExtinguishedCandle
+                                  : l10n.stageTipExtinguished),
                           style: const TextStyle(
                               color: Colors.white24,
                               fontSize: 13,
