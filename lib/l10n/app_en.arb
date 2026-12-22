@@ -32,6 +32,10 @@
   "@stageTipExtinguished": {
     "description": "Bottom hint shown while the lighter flame is extinguished"
   },
+  "stageTipExtinguishedCandle": "Tap candle to light",
+  "@stageTipExtinguishedCandle": {
+    "description": "Bottom hint shown while the wax candle flame is extinguished"
+  },
   "micPermissionRequiredMessage": "Microphone permission is required for Blow to Extinguish.",
   "@micPermissionRequiredMessage": {
     "description": "Snackbar message shown when microphone permission is denied"
@@ -153,6 +157,10 @@
   "skinNameUtilityWand": "Utility Wand",
   "@skinNameUtilityWand": {
     "description": "Display name for the Utility Wand lighter skin"
+  },
+  "skinNameCandle": "Wax Candle",
+  "@skinNameCandle": {
+    "description": "Display name for the Wax Candle skin"
   },
   "fuelNameButane": "Butane",
   "@fuelNameButane": {

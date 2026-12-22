@@ -202,7 +202,7 @@ class ConcertStageViewModel extends ChangeNotifier {
       if (_isMicBlowoutEnabled) {
         _breathService?.startListening();
       }
-      // ponytail: Single atomic playback call differentiates Classic, Flip-Top, and Utility acoustics.
+      // ponytail: Single atomic playback call differentiates Classic, Flip-Top, Utility, and Candle acoustics.
       _audioService?.playIgniteForBodyType(_activeSkin.bodyType);
     } else {
       _turbulence = 0.0;

@@ -4,7 +4,7 @@
 ConcertLighter is a mobile application designed to replicate the nostalgic experience of holding a lighter at a concert. It provides a realistic, moving flame that reacts to the phone's orientation and movement using the accelerometer.
 
 ## Core Value Proposition
-- **Nostalgia**: Replicates the feeling of a real lighter (Classic, Flip-Top, Utility Wand).
+- **Nostalgia**: Replicates the feeling of a real lighter (Classic, Flip-Top, Utility Wand, Wax Candle).
 - **Atmosphere**: Adds a visual and acoustic element to concert experiences.
 - **Ease of Use**: Extremely simple interface, requiring only accelerometer access for flame physics, with optional camera access for the live stage background, Foley sound effects, and opt-in microphone breath blowout.
 
@@ -22,6 +22,7 @@ ConcertLighter is a mobile application designed to replicate the nostalgic exper
     - **Classic Style** (Molded semi-gloss resin casing with spark wheel and hood)
     - **Classic Flip-Top Style** (Metallic brushed chrome case with hinged lid and windproof chimney)
     - **Utility Wand Style** (Extended burner wand, trigger grip, and piezo spark chamber)
+    - **Wax Candle Style** (Ivory paraffin wax candle with concave melted pool, organic rim, and braided wick)
 - The skin should wrap around the phone/screen area conceptually.
 
 ### 3. Minimalist User Interface
@@ -36,7 +37,7 @@ ConcertLighter is a mobile application designed to replicate the nostalgic exper
 
 ### 5. Synthesized Acoustic Sound Effects
 - Low-latency Foley sound effects accompanying lighter interactions:
-    - Skin-specific ignition (Classic flint friction and gas ignition, Flip-Top flint strike and whoosh, Utility Wand piezo click).
+    - Skin-specific ignition (Classic flint friction and gas ignition, Flip-Top flint strike and whoosh, Utility Wand piezo click, Wax Candle match strike and wick catch).
     - Flip-Top lid open and snap shut cues.
     - Flame extinguish puff sound.
 - Quick mute toggle on the top action bar and in customizer settings.
@@ -62,7 +63,7 @@ ConcertLighter is a mobile application designed to replicate the nostalgic exper
 ## User Stories
 - "As a concert-goer, I want to tilt my phone and see the flame react so that it feels like a real object in my hand."
 - "As a fan of a specific aesthetic, I want to change my flame to match the vibe of the music."
-- "As a user, I want to switch between Classic, Flip-Top, and Utility Wand lighter styles to change the mood."
+- "As a user, I want to switch between Classic, Flip-Top, Utility Wand, and Wax Candle styles to change the mood."
 - "As a concert-goer, I want to see the real stage behind my lighter through my camera so the flame feels immersed in the live show."
 - "As a user striking the lighter, I want to hear an authentic spark friction and gas ignition sound to enhance physical realism."
 - "As a user holding an ignited lighter, I want to blow into my microphone to blow out the flame just like a real lighter."

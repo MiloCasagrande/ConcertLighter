@@ -235,4 +235,50 @@ void main() {
     expect(wheelCalls, 2);
     expect(sparkCustomPaintFinder, findsNothing);
   });
+
+  testWidgets(
+      'renders Wax Candle skin and lights without flint sparks',
+      (WidgetTester tester) async {
+    final candle =
+        LighterSkin.defaultSkins.firstWhere((s) => s.id == 'skin_candle');
+    expect(candle.bodyType, LighterBodyType.candle);
+
+    bool tapCalled = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: 140,
+              height: 280,
+              child: LighterBodyWidget(
+                skin: candle,
+                isIgnited: false,
+                onFlickWheel: () => tapCalled = true,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(
+      find.descendant(
+        of: find.byType(LighterBodyWidget),
+        matching: find.byType(Image),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byType(LighterBodyWidget));
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(tapCalled, isTrue);
+
+    // Ensure no spark CustomPaint was spawned under LighterLightingOverlay
+    final overlayCustomPaints = find.descendant(
+      of: find.byType(LighterLightingOverlay),
+      matching: find.byType(CustomPaint),
+    );
+    expect(overlayCustomPaints, findsNothing);
+  });
 }

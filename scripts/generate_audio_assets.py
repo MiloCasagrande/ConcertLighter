@@ -3,11 +3,11 @@
 # SPDX-License-Identifier: MPL-2.0
 """
 Acoustic Foley Sound Generator for Concert Lighter
-Generates authentic, realistic sound effects for Classic and Flip-Top lighter interactions:
+Generates authentic, realistic sound effects for lighter & candle interactions:
 - classic_ignite.mp3: Authentic Classic ignition (gritty spark wheel friction + pressurized butane hiss + soft flame combustion puff)
 - flip_top_ignite.mp3: Authentic Flip-Top ignition (crisp heavy knurled strike + immediate naphtha wick combustion whuff)
-- flint_strike.mp3: Standalone gritty flint wheel scrape
-- flame_ignite.mp3: Standalone flame ignition combustion whoosh (turbulent noise, zero sine bubbles)
+- piezo_click.mp3: Utility Wand piezo electric spark snap + subtle gas rush
+- candle_ignite.mp3: Wax Candle ignition (soft wooden match strike + gentle warm wick catch puff)
 - flip_top_open.mp3: Flip-Top lid open with high metallic cam chime
 - flip_top_close.mp3: Flip-Top lid snap shut with solid hollow metallic clack
 - flame_extinguish.mp3: Soft breath/wind puff dissipation without pops
@@ -21,6 +21,7 @@ import random
 import struct
 import subprocess
 import wave
+import zlib
 
 SAMPLE_RATE = 44100
 
@@ -164,9 +165,11 @@ def wav_to_mp3(wav_path, mp3_path, bitrate='96k'):
         '-ac', '1',
         mp3_path
     ]
-    subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-    if os.path.exists(wav_path):
-        os.remove(wav_path)
+    try:
+        subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+    finally:
+        if os.path.exists(wav_path):
+            os.remove(wav_path)
 
 
 # ----------------------------------------------------------------------
@@ -510,6 +513,48 @@ def build_piezo_click():
     return smooth_envelope(out, 24, 256)
 
 
+def build_candle_ignite():
+    """
+    Wax Candle Ignition:
+    1. Soft wooden match strike rasp (t=0.00 to 0.07s)
+    2. Gentle warm wick catch combustion puff (t=0.045 to 0.27s)
+    Total duration: ~0.29s
+    """
+    total_dur = 0.29
+    total_samples = int(total_dur * SAMPLE_RATE)
+    buffer = [0.0] * total_samples
+
+    # 1. Soft dry wooden match strike rasp (warmer and softer than metallic flint)
+    strike_dur = 0.07
+    strike_samples = int(strike_dur * SAMPLE_RATE)
+    noise = generate_white_noise(strike_samples)
+    bp_wood = create_bandpass(3100.0, q=2.2)
+    bp_grit = create_bandpass(4300.0, q=3.0)
+
+    for i in range(strike_samples):
+        p = i / strike_samples
+        env = (math.sin(math.pi * p) ** 1.2) * math.exp(-1.2 * p)
+        rasp = bp_wood.process(noise[i]) * 0.75 + bp_grit.process(noise[i]) * 0.45
+        crackle = 1.1 * random.uniform(0.4, 0.9) if random.random() < 0.04 else 0.0
+        buffer[i] += (rasp + crackle * 0.35) * env * 0.75
+
+    # 2. Gentle warm wick catch puff
+    comb_offset = int(0.045 * SAMPLE_RATE)
+    combustion = generate_combustion_whoosh(
+        duration=0.22,
+        low_cutoff=260.0,
+        mid_center=760.0,
+        weight_low=0.55,
+        weight_mid=0.45,
+    )
+    for i, s in enumerate(combustion):
+        idx = comb_offset + i
+        if idx < total_samples:
+            buffer[idx] += s * 0.9
+
+    return smooth_envelope(buffer, 64, 320)
+
+
 # ----------------------------------------------------------------------
 # Generation Driver
 # ----------------------------------------------------------------------
@@ -518,6 +563,7 @@ SOUNDS = {
     'classic_ignite': build_bic_ignite,
     'flip_top_ignite': build_flip_top_ignite,
     'piezo_click': build_piezo_click,
+    'candle_ignite': build_candle_ignite,
     'flip_top_open': build_flip_top_open,
     'flip_top_close': build_flip_top_close,
     'flame_extinguish': build_flame_extinguish,
@@ -531,7 +577,9 @@ def main():
     total_size = 0
 
     for name, generator in SOUNDS.items():
-        random.seed(42 + len(name))
+        # candle_ignite has its own seed; the others keep the one they shipped with.
+        offset = zlib.crc32(name.encode('utf-8')) if name == 'candle_ignite' else len(name)
+        random.seed(42 + offset)
         samples = generator()
         wav_path = os.path.join(target_dir, f"{name}.wav")
         mp3_path = os.path.join(target_dir, f"{name}.mp3")

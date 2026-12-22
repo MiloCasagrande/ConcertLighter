@@ -74,6 +74,7 @@ void main() {
       expect(service.flipTopOpenCount, 0);
       expect(service.flipTopCloseCount, 0);
       expect(service.piezoClickCount, 0);
+      expect(service.candleIgniteCount, 0);
       expect(service.flameExtinguishCount, 0);
       expect(service.playedSounds, isEmpty);
       expect(service.isDisposed, isFalse);
@@ -85,9 +86,11 @@ void main() {
       await service.playIgniteForBodyType(LighterBodyType.classic);
       await service.playIgniteForBodyType(LighterBodyType.flipTop);
       await service.playIgniteForBodyType(LighterBodyType.utility);
+      await service.playIgniteForBodyType(LighterBodyType.candle);
       await service.playFlipTopOpen();
       await service.playFlipTopClose();
       await service.playPiezoClick();
+      await service.playCandleIgnite();
       await service.playFlameExtinguish();
 
       expect(service.classicIgniteCount, 2);
@@ -95,6 +98,7 @@ void main() {
       expect(service.flipTopOpenCount, 1);
       expect(service.flipTopCloseCount, 1);
       expect(service.piezoClickCount, 2);
+      expect(service.candleIgniteCount, 2);
       expect(service.flameExtinguishCount, 1);
       expect(service.playedSounds, [
         'classic_ignite',
@@ -102,9 +106,11 @@ void main() {
         'classic_ignite',
         'flip_top_ignite',
         'piezo_click',
+        'candle_ignite',
         'flip_top_open',
         'flip_top_close',
         'piezo_click',
+        'candle_ignite',
         'flame_extinguish',
       ]);
     });
@@ -117,6 +123,7 @@ void main() {
       await service.playFlipTopOpen();
       await service.playFlipTopClose();
       await service.playPiezoClick();
+      await service.playCandleIgnite();
       await service.playFlameExtinguish();
 
       expect(service.classicIgniteCount, 0);
@@ -124,10 +131,11 @@ void main() {
       expect(service.flipTopOpenCount, 0);
       expect(service.flipTopCloseCount, 0);
       expect(service.piezoClickCount, 0);
+      expect(service.candleIgniteCount, 0);
       expect(service.flameExtinguishCount, 0);
       expect(service.playedSounds, isEmpty);
       // Invocations are still tracked for auditing
-      expect(service.totalInvocations.length, 6);
+      expect(service.totalInvocations.length, 7);
     });
 
     test('dispose marks service as disposed', () {
@@ -171,9 +179,11 @@ void main() {
       expect(() => service.playIgniteForBodyType(LighterBodyType.classic), returnsNormally);
       expect(() => service.playIgniteForBodyType(LighterBodyType.flipTop), returnsNormally);
       expect(() => service.playIgniteForBodyType(LighterBodyType.utility), returnsNormally);
+      expect(() => service.playIgniteForBodyType(LighterBodyType.candle), returnsNormally);
       expect(() => service.playFlipTopOpen(), returnsNormally);
       expect(() => service.playFlipTopClose(), returnsNormally);
       expect(() => service.playPiezoClick(), returnsNormally);
+      expect(() => service.playCandleIgnite(), returnsNormally);
       expect(() => service.playFlameExtinguish(), returnsNormally);
 
       service.dispose();
@@ -185,6 +195,17 @@ void main() {
 
       await service.playIgniteForBodyType(LighterBodyType.utility);
       expect(player.playedAssetPaths, ['audio/piezo_click.mp3']);
+
+      service.dispose();
+      expect(player.disposeCallCount, 1);
+    });
+
+    test('playIgniteForBodyType(LighterBodyType.candle) plays candle_ignite', () async {
+      final player = _SpyAudioPlayer();
+      final service = FlutterAudioService(player: player);
+
+      await service.playIgniteForBodyType(LighterBodyType.candle);
+      expect(player.playedAssetPaths, ['audio/candle_ignite.mp3']);
 
       service.dispose();
       expect(player.disposeCallCount, 1);

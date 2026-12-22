@@ -14,6 +14,7 @@ abstract class AudioService {
   Future<void> playFlipTopOpen();
   Future<void> playFlipTopClose();
   Future<void> playPiezoClick();
+  Future<void> playCandleIgnite();
   Future<void> playFlameExtinguish();
 
   void dispose();
@@ -73,6 +74,8 @@ class FlutterAudioService implements AudioService {
         return playFlipTopIgnite();
       case LighterBodyType.utility:
         return playPiezoClick();
+      case LighterBodyType.candle:
+        return playCandleIgnite();
       case LighterBodyType.classic:
         return playClassicIgnite();
     }
@@ -86,6 +89,9 @@ class FlutterAudioService implements AudioService {
 
   @override
   Future<void> playPiezoClick() => _playAsset('audio/piezo_click.mp3');
+
+  @override
+  Future<void> playCandleIgnite() => _playAsset('audio/candle_ignite.mp3');
 
   @override
   Future<void> playFlameExtinguish() => _playAsset('audio/flame_extinguish.mp3');

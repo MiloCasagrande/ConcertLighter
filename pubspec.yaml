@@ -37,11 +37,13 @@ flutter:
     - assets/images/lighter_flip_top_body.png
     - assets/images/lighter_flip_top_lid.png
     - assets/images/lighter_wand.png
+    - assets/images/lighter_candle.png
     - assets/audio/classic_ignite.mp3
     - assets/audio/flip_top_ignite.mp3
     - assets/audio/flip_top_open.mp3
     - assets/audio/flip_top_close.mp3
     - assets/audio/piezo_click.mp3
+    - assets/audio/candle_ignite.mp3
     - assets/audio/flame_extinguish.mp3
   shaders:
     - assets/shaders/flame.frag

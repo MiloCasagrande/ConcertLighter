@@ -23,6 +23,7 @@ extension LocalizedCatalogNames on AppLocalizations {
         'skin_classic' => skinNameClassic,
         'skin_flip_top' => skinNameFlipTop,
         'skin_wand' => skinNameUtilityWand,
+        'skin_candle' => skinNameCandle,
         _ => skin.name,
       };
 

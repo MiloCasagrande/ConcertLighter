@@ -894,4 +894,58 @@ void main() {
       0.0,
     );
   });
+
+  testWidgets(
+      'ConcertScreen renders Wax Candle in Full and Close-Up zoom, accepts flame profiles, and shows candle tip when unlit',
+      (WidgetTester tester) async {
+    final state = createTestViewModel();
+
+    await tester.pumpWidget(
+      ChangeNotifierProvider<ConcertStageViewModel>.value(
+        value: state,
+        child: const MaterialApp(
+          home: ConcertScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final candle =
+        LighterSkin.defaultSkins.firstWhere((s) => s.id == 'skin_candle');
+    state.selectSkin(candle);
+    await tester.pump();
+
+    final bodyWidget =
+        tester.widget<LighterBodyWidget>(find.byType(LighterBodyWidget));
+    expect(bodyWidget.skin.id, 'skin_candle');
+    expect(bodyWidget.skin.bodyType, LighterBodyType.candle);
+
+    // Switch flame profile while candle is selected
+    final copper = const StaticFlameProfileRepository()
+        .findProfileByIdOrName('flame_electric_blue')!;
+    state.selectProfile(copper);
+    await tester.pump();
+    expect(state.activeProfile.id, 'flame_electric_blue');
+
+    // Tap candle body in Full zoom to extinguish and verify candle-specific bottom tip
+    await tester.tap(find.byType(LighterBodyWidget));
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(state.isIgnited, isFalse);
+    expect(find.text('Tap candle to light'), findsOneWidget);
+
+    // Tap candle body again to re-light
+    await tester.tap(find.byType(LighterBodyWidget));
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(state.isIgnited, isTrue);
+
+    // Switch to close-up zoom
+    state.setZoom(LighterZoom.closeUp);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(state.zoom, LighterZoom.closeUp);
+    expect(
+      tester.widget<LighterBodyWidget>(find.byType(LighterBodyWidget)).skin.id,
+      'skin_candle',
+    );
+  });
 }

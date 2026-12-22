@@ -8,12 +8,13 @@ A minimalist, high-performance mobile application engineered to replicate the no
 
 - **Procedural GPU Flame Engine**: Custom GLSL fragment shader (`assets/shaders/flame.frag`) using Fractional Brownian Motion (FBM) turbulence, upward convection, and multi-tier combustion color gradients rendered at 60+ FPS via Flutter's `ui.FragmentProgram`.
 - **Buoyancy & Inertia Physics**: Converts real accelerometer vectors into hot-air buoyancy (flame rises opposite gravity) and filters movement with an exponential low-pass filter ($\alpha = 0.15$) for organic fluid inertia.
-- **3 Iconic Lighter Skins**: Crisp, photorealistic renderings of classic lighter bodies:
+- **4 Iconic Lighter & Candle Skins**: Crisp, photorealistic renderings of classic lighter bodies and a wax candle:
   - **Classic**: Translucent resin casing, metallic hood, spark wheel, and oval wick.
-  - **Brushed Flip-Top**: Heavy brushed chrome, open hinged lid silhouette, and windproof perforated chimney with draft holes.
+  - **Flip-Top**: Heavy brushed chrome, open hinged lid silhouette, and windproof perforated chimney with draft holes.
   - **Utility Wand**: Long matte nozzle barrel, black handle grip, red fuel trigger, and piezo spark chamber.
+  - **Wax Candle**: Blender-rendered ivory paraffin wax candle with concave melted pool, and organic rim.
 - **8 Chemical Flame Profiles & Custom Color Wheel**: Switch between authentic chemical fuel spectra (**Butane**, **Naphtha**, **Boric Acid**, **Strontium**, **Copper**, **Potassium**, **Magnesium**, **Sodium**) or dial in any custom hue with an interactive HSV color wheel and recent color history.
-- **Synthesized Foley Sound Effects**: Skin-specific audio cues (Classic flint scrape and gas ignition, Flip-Top flint friction and whoosh, Flip-Top lid open/close clink and snap, Utility Wand piezo click, and flame extinguish puff) with a quick mute toggle.
+- **Synthesized Foley Sound Effects**: Skin-specific audio cues (Classic flint scrape and gas ignition, Flip-Top flint friction and whoosh, Flip-Top lid open/close clink and snap, Utility Wand piezo click, Wax Candle match strike and wick catch, and flame extinguish puff) with a quick mute toggle.
 - **Privacy-First Blow to Extinguish**: Opt-in real-time microphone amplitude detection active only while ignited, with zero disk storage and zero network transmission.
 - **Pass-Through Camera Stage**: Optional live venue camera pass-through background with dark vignette contrast overlay.
 - **Dynamic Ambient Atmosphere**: Radial stage lighting subtly illuminates the concert background in sync with flame flicker, tilt, and active color palette.
@@ -151,7 +152,7 @@ flutter run -d ios
 | **Mute / Unmute Sound** | Tap the sound icon (`volume_up` / `volume_off`) in the top action bar or toggle in customizer. |
 | **Toggle Microphone** | Tap the microphone icon (`mic` / `mic_off`) in the top action bar or toggle in customizer. |
 | **Open Customizer** | Tap the **tune icon** (`tune_rounded`) in the top-right corner. |
-| **Switch Lighter Skin** | In the customizer drawer, select **Classic**, **Brushed Flip-Top**, or **Utility Wand**. |
+| **Switch Lighter Skin** | In the customizer drawer, select **Classic**, **Flip-Top**, **Utility Wand**, or **Wax Candle**. |
 | **Change Flame Color** | In the customizer drawer, tap any chemical flame profile swatch (**Butane**, **Naphtha**, **Boric Acid**, **Strontium**, **Copper**, **Potassium**, **Magnesium**, **Sodium**) or open the radial color dial for custom hues. |
 
 ---
@@ -175,7 +176,7 @@ lib/
         ├── concert_stage/         # Main stage view, lighter body, camera background & view model
         └── customizer/            # Frosted drawer, radial color dial, adaptive dialogs
 assets/
-├── audio/                         # Synthesized Foley sound assets (Classic, Flip-Top, Wand, Extinguish)
+├── audio/                         # Synthesized Foley sound assets (Classic, Flip-Top, Wand, Candle, Extinguish)
 ├── images/                        # High-DPI lighter body and lid textures
 └── shaders/
     └── flame.frag                 # Custom GLSL runtime fragment shader

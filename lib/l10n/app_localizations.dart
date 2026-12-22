@@ -142,6 +142,12 @@ abstract class AppLocalizations {
   /// **'Tap spark wheel to ignite'**
   String get stageTipExtinguished;
 
+  /// Bottom hint shown while the wax candle flame is extinguished
+  ///
+  /// In en, this message translates to:
+  /// **'Tap candle to light'**
+  String get stageTipExtinguishedCandle;
+
   /// Snackbar message shown when microphone permission is denied
   ///
   /// In en, this message translates to:
@@ -315,6 +321,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Utility Wand'**
   String get skinNameUtilityWand;
+
+  /// Display name for the Wax Candle skin
+  ///
+  /// In en, this message translates to:
+  /// **'Wax Candle'**
+  String get skinNameCandle;
 
   /// Display name for the Butane flame profile
   ///
